@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Dinesh Sareen – Neurologist | Punjabi Bagh, New Delhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-deep: #07132a;
+    --navy-mid: #162d52;
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --teal-glow: rgba(13,148,136,0.15);
+    --white: #ffffff;
+    --off-white: #f0f4f8;
+    --text-light: #94a3b8;
+    --text-body: #cbd5e1;
+    --gold: #f0b429;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy-deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(7,19,42,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(13,148,136,0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), #0a7a70);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: white; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+  .nav-name { font-size: 15px; font-weight: 600; color: var(--white); }
+  .nav-title { font-size: 11px; color: var(--teal-light); font-weight: 400; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: var(--text-body); text-decoration: none; font-size: 13.5px;
+    font-weight: 500; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-cta {
+    background: var(--teal); color: white; border: none;
+    padding: 9px 20px; border-radius: 6px; font-size: 13px;
+    font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .1s;
+  }
+  .nav-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 40%, rgba(13,148,136,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(13,52,100,0.4) 0%, transparent 60%),
+      linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 50%, #0a1e3d 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(13,148,136,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,148,136,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-orb {
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,148,136,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-image-wrap {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: min(420px, 40vw); aspect-ratio: 1;
+    border-radius: 50%; overflow: hidden;
+    border: 2px solid rgba(13,148,136,0.25);
+    box-shadow: 0 0 80px rgba(13,148,136,0.15), 0 0 0 12px rgba(13,148,136,0.06);
+    z-index: 1;
+    animation: fadeUp .9s .5s ease both;
+  }
+  .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75) saturate(0.8); }
+  .hero-image-overlay {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(7,19,42,0.5) 0%, rgba(13,148,136,0.1) 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 580px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,148,136,0.12); border: 1px solid rgba(13,148,136,0.3);
+    padding: 6px 14px; border-radius: 30px; margin-bottom: 28px;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--teal-light); border-radius: 50%; }
+  .hero-badge span { font-size: 12px; color: var(--teal-light); font-weight: 500; letter-spacing: .5px; }
+  .hero-tag {
+    font-size: 13px; color: var(--teal-light); font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700; line-height: 1.08;
+    color: var(--white);
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-name-hindi {
+    font-size: clamp(18px, 2.5vw, 26px);
+    color: var(--teal-light); font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 4px;
+    animation: fadeUp .7s .25s ease both;
+  }
+  .hero-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    margin: 24px 0;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-desc {
+    font-size: 16.5px; line-height: 1.75; color: var(--text-body);
+    margin-bottom: 36px; max-width: 520px;
+    animation: fadeUp .7s .35s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 36px; margin-bottom: 40px;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700; color: var(--teal-light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 11px; color: var(--text-light); margin-top: 4px; text-transform: uppercase; letter-spacing: .5px; }
+  .hero-stars { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+  .star { color: var(--gold); font-size: 13px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .7s .45s ease both; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    padding: 14px 32px; border-radius: 8px; border: none;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(13,148,136,0.3);
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,148,136,0.4); }
+  .btn-secondary {
+    background: transparent; color: white;
+    padding: 14px 32px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 90px 5%; }
+  .section-tag {
+    font-size: 11px; color: var(--teal-light); font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 28px; height: 2px; background: var(--teal);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+    line-height: 1.2; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--text-body); line-height: 1.7; max-width: 580px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  #about::before {
+    content: '';
+    position: absolute; right: -200px; top: -200px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,148,136,0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+    position: relative;
+  }
+  .about-img-wrap {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(13,148,136,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .about-img-wrap img { width: 100%; height: 320px; object-fit: cover; display: block; filter: brightness(0.8) saturate(0.85); }
+  .about-img-badge {
+    position: absolute; bottom: 20px; left: 20px;
+    background: rgba(7,19,42,0.85); backdrop-filter: blur(10px);
+    border: 1px solid rgba(13,148,136,0.3);
+    border-radius: 10px; padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .about-img-badge .badge-icon { font-size: 22px; }
+  .about-img-badge .badge-text { font-size: 11px; color: var(--teal-light); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+  .about-img-badge .badge-sub { font-size: 12.5px; color: var(--white); font-weight: 500; }
+  .about-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .about-card::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: linear-gradient(180deg, var(--teal), transparent);
+    border-radius: 4px 0 0 4px;
+  }
+  .about-icon {
+    width: 60px; height: 60px; border-radius: 12px;
+    background: var(--teal-glow); border: 1px solid rgba(13,148,136,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin-bottom: 20px;
+  }
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; margin-bottom: 12px; color: var(--white);
+  }
+  .about-card p { font-size: 14.5px; line-height: 1.75; color: var(--text-body); }
+  .about-highlights { display: flex; flex-direction: column; gap: 16px; }
+  .highlight-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 20px; border-radius: 10px;
+    background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.12);
+    transition: background .2s;
+  }
+  .highlight-item:hover { background: rgba(13,148,136,0.1); }
+  .highlight-icon {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px;
+    background: var(--teal-glow); display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+  }
+  .highlight-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .highlight-item p { font-size: 12.5px; color: var(--text-light); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy-deep); }
+  .services-header { text-align: center; margin-bottom: 56px; }
+  .services-header .section-tag { justify-content: center; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 28px 24px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(13,148,136,0.4);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(13,148,136,0.1);
+  }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--teal-glow); border: 1px solid rgba(13,148,136,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 18px;
+  }
+  .service-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .service-card .hindi { font-size: 13px; color: var(--teal-light); margin-bottom: 10px; }
+  .service-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── CLINIC INFO ── */
+  #clinic {
+    background: var(--navy);
+  }
+  .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .info-blocks { display: flex; flex-direction: column; gap: 20px; }
+  .info-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 22px 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .info-block-icon {
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px;
+    background: var(--teal-glow); border: 1px solid rgba(13,148,136,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .info-block h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--teal-light); margin-bottom: 6px; font-weight: 600; }
+  .info-block p, .info-block a { font-size: 15px; color: var(--white); font-weight: 500; text-decoration: none; }
+  .info-block a:hover { color: var(--teal-light); }
+  .info-block .sub { font-size: 12.5px; color: var(--text-light); margin-top: 4px; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-top: 8px; }
+  .hour-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .hour-day { color: var(--text-light); }
+  .hour-time { color: var(--white); font-weight: 500; }
+  .hour-time.closed { color: #ef4444; }
+  .map-container {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    height: 380px;
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; display: block; }
+  .accessibility-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(13,148,136,0.1); border: 1px solid rgba(13,148,136,0.2);
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; color: var(--teal-light);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy-deep); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 40px;
+  }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px;
+  }
+  .contact-form .sub-text { font-size: 13.5px; color: var(--text-light); margin-bottom: 30px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12px; color: var(--teal-light); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 7px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 11px 14px;
+    color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s, background .2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--teal); background: rgba(13,148,136,0.06);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--navy); color: var(--white); }
+  .form-submit {
+    width: 100%; padding: 14px; background: var(--teal);
+    color: white; border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s, transform .15s;
+    margin-top: 6px;
+    box-shadow: 0 4px 20px rgba(13,148,136,0.3);
+  }
+  .form-submit:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .contact-info-side { padding-top: 10px; }
+  .contact-cta-card {
+    background: linear-gradient(135deg, var(--teal) 0%, #0a7a70 100%);
+    border-radius: 16px; padding: 32px; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .contact-cta-card::before {
+    content: '🧠'; position: absolute; right: 20px; top: 50%;
+    transform: translateY(-50%); font-size: 80px; opacity: .1;
+  }
+  .contact-cta-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; }
+  .contact-cta-card p { font-size: 13.5px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+  .contact-cta-card a {
+    display: inline-block; background: white; color: var(--teal);
+    padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    text-decoration: none; transition: transform .15s;
+  }
+  .contact-cta-card a:hover { transform: translateY(-2px); }
+  .quick-contact { display: flex; flex-direction: column; gap: 12px; }
+  .quick-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 10px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  }
+  .quick-item-icon {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 9px;
+    background: var(--teal-glow); display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+  }
+  .quick-item span { font-size: 11px; color: var(--text-light); display: block; margin-bottom: 2px; }
+  .quick-item strong { font-size: 14px; color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 5% 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+  .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .footer-logo {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), #0a7a70);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+  }
+  .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; }
+  .footer-desc { font-size: 13px; color: var(--text-light); line-height: 1.7; max-width: 300px; margin-bottom: 20px; }
+  .footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--teal-light); font-weight: 600; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col ul li a { color: var(--text-body); text-decoration: none; font-size: 13.5px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  }
+  .footer-bottom p { font-size: 12.5px; color: var(--text-light); }
+  .footer-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-light);
+  }
+  .footer-badge-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    background: var(--teal); color: white; padding: 14px 22px;
+    border-radius: 10px; font-size: 14px; font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    transform: translateY(100px); opacity: 0;
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── BRAIN STRIP ── */
+  .brain-strip { background: var(--navy-deep); padding: 0 5% 70px; }
+  .brain-strip-inner {
+    border-radius: 20px; overflow: hidden;
+    position: relative; height: 260px;
+    border: 1px solid rgba(13,148,136,0.15);
+  }
+  .brain-strip-inner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) saturate(0.5); display: block; }
+  .brain-strip-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(7,19,42,0.85) 0%, rgba(7,19,42,0.2) 50%, rgba(7,19,42,0.85) 100%);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+  }
+  .brain-strip-text { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 38px); font-weight: 700; color: white; text-align: center; }
+  .brain-strip-sub { font-size: 14px; color: var(--teal-light); text-align: center; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    nav.open .nav-links {
+      display: flex; flex-direction: column; position: fixed;
+      top: 68px; left: 0; right: 0; background: var(--navy-deep);
+      padding: 24px 5%; gap: 20px; border-bottom: 1px solid rgba(13,148,136,0.15);
+    }
+    .about-grid { grid-template-columns: 1fr; gap: 30px; }
+    .clinic-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .map-container { height: 260px; }
+    .hero-image-wrap { display: none; }
+    .brain-strip-inner { height: 180px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 64px 5%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 36px; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <div class="nav-logo">DS</div>
+    <div>
+      <div class="nav-name">Dr. Dinesh Sareen</div>
+      <div class="nav-title">Neurologist · New Delhi</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clinic">Clinic</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Appointment</a>
+  <div class="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-image-wrap">
+    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=700&auto=format&fit=crop" alt="Brain neurology">
+    <div class="hero-image-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Accepting New Patients · Punjabi Bagh, New Delhi</span>
+    </div>
+    <div class="hero-tag">Neurology Specialist</div>
+    <h1 class="hero-name">Dr. Dinesh<br>Sareen</h1>
+    <div class="hero-name-hindi">दर. दिनेश सरीन</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Experienced neurologist providing expert diagnosis and compassionate care for a wide range of neurological conditions in Punjabi Bagh, New Delhi.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4.8</div>
+        <div class="hero-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="stat-label">96 Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Active</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Conditions Treated</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">📅 Book Appointment</a>
+      <a href="tel:08810261533" class="btn-secondary">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag reveal">About the Doctor</div>
+      <h2 class="section-title reveal">Trusted Neurological Care Since 2020</h2>
+      <p class="section-sub reveal">Established in 2020, Dr. Dinesh Sareen's neurology practice in Punjabi Bagh serves patients across New Delhi and the surrounding areas with extensive expertise in neurological diagnosis and treatment.</p>
+      <br>
+      <div class="about-highlights reveal">
+        <div class="highlight-item">
+          <div class="highlight-icon">🏥</div>
+          <div>
+            <h4>Established Practice</h4>
+            <p>Serving patients since 2020 in Punjabi Bagh, New Delhi</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">♿</div>
+          <div>
+            <h4>Fully Accessible Clinic</h4>
+            <p>Wheelchair-accessible entrance and seating available</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🗣️</div>
+          <div>
+            <h4>Bilingual Consultation</h4>
+            <p>Consultations available in Hindi & English</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-card reveal">
+      <div class="about-img-wrap" style="margin-bottom:20px;">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&auto=format&fit=crop" alt="Neurology clinic consultation">
+        <div class="about-img-badge">
+          <div class="badge-icon">🧠</div>
+          <div>
+            <div class="badge-text">Neurology Expert</div>
+            <div class="badge-sub">Punjabi Bagh, New Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-icon">💡</div>
+      <h3>Our Commitment</h3>
+      <p>Dr. Sareen leverages his extensive experience to diagnose and treat a wide range of neurological conditions. From epilepsy (मिर्गी) to Parkinson's disease, each patient receives personalized, evidence-based care in a warm and supportive environment.</p>
+      <br>
+      <p>We believe every patient deserves clear communication about their condition and treatment. That's why we offer consultations in both Hindi and English.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-tag">Conditions We Treat</div>
+    <h2 class="section-title">Neurological Services</h2>
+    <p class="section-sub" style="margin: 0 auto;">Comprehensive care for a wide spectrum of brain, spine, and nervous system conditions.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <h3>Epilepsy</h3>
+      <div class="hindi">मिर्गी</div>
+      <p>Expert diagnosis and long-term management of epileptic seizures using modern treatment protocols.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🤕</div>
+      <h3>Headaches & Migraines</h3>
+      <div class="hindi">सिरदर्द / माइग्रेन</div>
+      <p>Chronic headache evaluation, migraine management, and preventive care plans.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🫀</div>
+      <h3>Stroke</h3>
+      <div class="hindi">लकवा / स्ट्रोक</div>
+      <p>Stroke risk assessment, post-stroke rehabilitation guidance, and prevention strategies.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🤲</div>
+      <h3>Parkinson's Disease</h3>
+      <div class="hindi">पार्किंसन रोग</div>
+      <p>Comprehensive Parkinson's management with medication planning and lifestyle guidance.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🦴</div>
+      <h3>Nerve Disorders</h3>
+      <div class="hindi">तंत्रिका विकार</div>
+      <p>Diagnosis and treatment of neuropathy, nerve compression, and peripheral nerve conditions.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💤</div>
+      <h3>Sleep Disorders</h3>
+      <div class="hindi">नींद की समस्या</div>
+      <p>Evaluation and management of insomnia, sleep apnea, and other sleep-related conditions.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🧩</div>
+      <h3>Memory & Dementia</h3>
+      <div class="hindi">स्मृति विकार</div>
+      <p>Early diagnosis and management of Alzheimer's, dementia, and memory-related disorders.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💫</div>
+      <h3>Vertigo & Dizziness</h3>
+      <div class="hindi">चक्कर आना</div>
+      <p>Comprehensive evaluation of balance disorders, vertigo, and dizziness causes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRAIN STRIP BANNER -->
+<div class="brain-strip">
+  <div class="brain-strip-inner">
+    <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=1400&auto=format&fit=crop" alt="Brain MRI neurology">
+    <div class="brain-strip-overlay">
+      <div class="brain-strip-text">Advanced Neurological Care</div>
+      <div class="brain-strip-sub">Precision diagnosis · Compassionate treatment · Expert guidance</div>
+    </div>
+  </div>
+</div>
+
+<!-- CLINIC INFO -->
+<section id="clinic">
+  <div style="margin-bottom:48px;">
+    <div class="section-tag reveal">Find Us</div>
+    <h2 class="section-title reveal">Clinic Information</h2>
+    <p class="section-sub reveal">Conveniently located in Punjabi Bagh, New Delhi — easily accessible with full wheelchair facilities.</p>
+  </div>
+  <div class="clinic-grid">
+    <div class="info-blocks">
+      <div class="info-block reveal">
+        <div class="info-block-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>House No. 13, Rd Number 22,<br>Punjabi Bagh, New Delhi, Delhi - 110026</p>
+        </div>
+      </div>
+      <div class="info-block reveal">
+        <div class="info-block-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:08810261533">088102 61533</a>
+          <p class="sub">Call to confirm appointment</p>
+        </div>
+      </div>
+      <div class="info-block reveal">
+        <div class="info-block-icon">🕐</div>
+        <div>
+          <h4>Working Hours</h4>
+          <div class="hours-grid">
+            <div class="hour-row"><span class="hour-day">Mon</span><span class="hour-time">10:00 AM – 7:00 PM</span></div>
+            <div class="hour-row"><span class="hour-day">Tue</span><span class="hour-time">10:00 AM – 7:00 PM</span></div>
+            <div class="hour-row"><span class="hour-day">Wed</span><span class="hour-time">10:00 AM – 7:00 PM</span></div>
+            <div class="hour-row"><span class="hour-day">Thu</span><span class="hour-time">10:00 AM – 7:00 PM</span></div>
+            <div class="hour-row"><span class="hour-day">Fri</span><span class="hour-time">10:00 AM – 7:00 PM</span></div>
+            <div class="hour-row"><span class="hour-day">Sat</span><span class="hour-time">10:00 AM – 5:00 PM</span></div>
+            <div class="hour-row"><span class="hour-day">Sun</span><span class="hour-time">Opens 10:00 AM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-block reveal">
+        <div class="info-block-icon">♿</div>
+        <div>
+          <h4>Accessibility</h4>
+          <div class="accessibility-chips">
+            <span class="chip">✅ Wheelchair Entrance</span>
+            <span class="chip">✅ Accessible Seating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-container reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.5!2d77.1225!3d28.6697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d032f6b4b4b4b%3A0x0!2sPunjabi+Bagh%2C+New+Delhi%2C+Delhi+110026!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Dr. Dinesh Sareen Clinic Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info-side">
+      <div class="section-tag reveal">Get In Touch</div>
+      <h2 class="section-title reveal">Book Your<br>Appointment</h2>
+      <p class="section-sub reveal" style="margin-bottom:32px;">Fill the form or call us directly. We'll confirm your appointment slot as soon as possible.</p>
+      <div class="contact-cta-card reveal">
+        <h3>Call for Immediate Assistance</h3>
+        <p>For urgent queries or to speak with our team directly, call us.</p>
+        <a href="tel:08810261533">📞 088102 61533</a>
+      </div>
+      <div class="quick-contact reveal">
+        <div class="quick-item">
+          <div class="quick-item-icon">📍</div>
+          <div>
+            <span>Location</span>
+            <strong>Punjabi Bagh, New Delhi – 110026</strong>
+          </div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-item-icon">🗣️</div>
+          <div>
+            <span>Languages</span>
+            <strong>Hindi & English</strong>
+          </div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-item-icon">⭐</div>
+          <div>
+            <span>Patient Rating</span>
+            <strong>4.8 / 5 (96 Reviews)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Appointment Request</h3>
+      <p class="sub-text">We'll get back to you within 24 hours to confirm your slot.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Condition / Concern</label>
+        <select>
+          <option value="">Select a condition</option>
+          <option>Epilepsy / मिर्गी</option>
+          <option>Headache / Migraine</option>
+          <option>Stroke / Paralysis</option>
+          <option>Parkinson's Disease</option>
+          <option>Nerve Disorder</option>
+          <option>Memory Issues</option>
+          <option>Vertigo / Dizziness</option>
+          <option>Sleep Disorder</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Describe your symptoms or any additional information..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">📅 Request Appointment</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-logo">DS</div>
+        <div>
+          <div class="footer-brand-name">Dr. Dinesh Sareen</div>
+          <div style="font-size:12px;color:var(--teal-light);">Neurology Clinic · New Delhi</div>
+        </div>
+      </div>
+      <p class="footer-desc">Providing expert neurological care to patients in Punjabi Bagh and surrounding areas of New Delhi since 2020.</p>
+      <div style="font-size:13px;color:var(--text-light);">📍 Punjabi Bagh, New Delhi – 110026</div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Dr. Sareen</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#clinic">Clinic Info</a></li>
+        <li><a href="#contact">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:08810261533">088102 61533</a></li>
+        <li><a href="#clinic">View on Maps</a></li>
+        <li><a href="#contact">Send Message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dr. Dinesh Sareen Neurology Clinic. All rights reserved.</p>
+    <div class="footer-badge">
+      <div class="footer-badge-dot"></div>
+      <span>Punjabi Bagh, New Delhi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Appointment request sent! We'll contact you soon.</div>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 40
+      ? 'rgba(7,19,42,0.98)'
+      : 'rgba(7,19,42,0.92)';
+  });
+
+  // Mobile nav toggle
+  function toggleNav() {
+    document.getElementById('navbar').classList.toggle('open');
+  }
+
+  // Close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navbar').classList.remove('open'));
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
